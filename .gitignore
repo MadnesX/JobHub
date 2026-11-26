@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+e2e/video/
+*.log

@@ -1,0 +1,12 @@
+{
+  "name": "jobhub-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scenario.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
