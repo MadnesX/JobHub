@@ -22,6 +22,8 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ROLES, required: true },
     company: { type: companySchema, default: undefined }, // doar pentru rolul „company”
     skills: { type: [String], default: undefined }, // doar pentru rolul „candidate”
+    photo: { type: String, select: false },
+
   },
   { timestamps: true },
 );
