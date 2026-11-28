@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api, errorMessage } from '../api.js';
 import Field from '../components/Field.jsx';
+import PhotoUpload from '../components/PhotoUpload.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { COMPANY_STATUSES, splitList } from '../labels.js';
 
@@ -32,7 +33,9 @@ export default function Profile() {
     }
   }
 
-  return (
+  return (    
+  <>
+      {!isCompany && <PhotoUpload name={user.name} />}
     <form onSubmit={submit} className="card narrow">
       <h1>{isCompany ? 'Profil companie' : 'Profilul meu'}</h1>
       {isCompany && <p className="muted">Stare: {COMPANY_STATUSES[user.company.status]}</p>}
@@ -55,5 +58,6 @@ export default function Profile() {
       )}
       <button type="submit">Salvează</button>
     </form>
+    </>
   );
 }
